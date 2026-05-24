@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JKKNIU Finance 7th Batch</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#07151f;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* SCROLLBAR */
+
+    ::-webkit-scrollbar{
+      width:10px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:#79d9ff;
+      border-radius:20px;
+    }
+
+    /* BACKGROUND */
+
+    .bg{
+      position:fixed;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      z-index:-10;
+      overflow:hidden;
+      background:
+      radial-gradient(circle at top left,#6fe7ff30,transparent 35%),
+      radial-gradient(circle at bottom right,#8effff25,transparent 30%),
+      linear-gradient(135deg,#07151f,#0c2531,#153b4c);
+    }
+
+    .blob{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(80px);
+      opacity:.5;
+      animation:float 12s infinite ease-in-out;
+    }
+
+    .blob1{
+      width:450px;
+      height:450px;
+      background:#73dfff;
+      top:-100px;
+      left:-100px;
+    }
+
+    .blob2{
+      width:500px;
+      height:500px;
+      background:#2e7eff;
+      bottom:-150px;
+      right:-150px;
+      animation-delay:3s;
+    }
+
+    .blob3{
+      width:350px;
+      height:350px;
+      background:#8ef9ff;
+      top:40%;
+      left:50%;
+      animation-delay:5s;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px) scale(1);
+      }
+      50%{
+        transform:translateY(-40px) scale(1.08);
+      }
+      100%{
+        transform:translateY(0px) scale(1);
+      }
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      padding:25px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      z-index:999;
+      backdrop-filter:blur(20px);
+      background:rgba(255,255,255,0.05);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:800;
+      letter-spacing:2px;
+      color:#fff;
+    }
+
+    .menu{
+      display:flex;
+      gap:25px;
+    }
+
+    .menu a{
+      color:#d9f7ff;
+      text-decoration:none;
+      font-size:16px;
+      transition:.3s;
+    }
+
+    .menu a:hover{
+      color:#7fe7ff;
+    }
+
+    .menu-btn{
+      display:none;
+      flex-direction:column;
+      gap:6px;
+      cursor:pointer;
+    }
+
+    .menu-btn span{
+      width:30px;
+      height:3px;
+      background:white;
+      border-radius:10px;
+      transition:.4s;
+    }
+
+    /* HERO */
+
+    .hero{
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:180px 8% 100px;
+      position:relative;
+    }
+
+    .hero-content{
+      max-width:1200px;
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:60px;
+    }
+
+    .left h3{
+      font-size:24px;
+      color:#c9f8ff;
+      margin-bottom:10px;
+    }
+
+    .left h1{
+      font-family:'Cormorant Garamond',serif;
+      font-size:110px;
+      line-height:1;
+      font-weight:600;
+      color:#ffffff;
+    }
+
+    .left p{
+      margin-top:25px;
+      color:#d5edf5;
+      line-height:1.8;
+      max-width:550px;
+      font-size:18px;
+    }
+
+    .hero-btns{
+      margin-top:40px;
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:16px 35px;
+      border-radius:50px;
+      text-decoration:none;
+      color:white;
+      font-weight:600;
+      transition:.4s;
+      border:1px solid rgba(255,255,255,0.15);
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      box-shadow:0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      background:linear-gradient(135deg,#6ee7ff,#2a7fff);
+    }
+
+    /* GLASS IMAGE */
+
+    .glass-card{
+      width:420px;
+      height:520px;
+      border-radius:40px;
+      background:
+      linear-gradient(
+      145deg,
+      rgba(255,255,255,0.20),
+      rgba(255,255,255,0.05)
+      );
+
+      border:1px solid rgba(255,255,255,0.15);
+      backdrop-filter:blur(25px);
+      position:relative;
+      overflow:hidden;
+      box-shadow:
+      0 15px 50px rgba(0,0,0,0.3),
+      inset 0 0 30px rgba(255,255,255,0.08);
+    }
+
+    .glass-card::before{
+      content:'';
+      position:absolute;
+      width:250px;
+      height:250px;
+      background:rgba(255,255,255,0.15);
+      border-radius:50%;
+      top:-80px;
+      right:-80px;
+      filter:blur(20px);
+    }
+
+    .glass-card::after{
+      content:'';
+      position:absolute;
+      width:180px;
+      height:180px;
+      background:#74e9ff55;
+      border-radius:50%;
+      bottom:-40px;
+      left:-40px;
+      filter:blur(25px);
+    }
+
+    .glass-content{
+      position:absolute;
+      bottom:50px;
+      left:40px;
+      z-index:10;
+    }
+
+    .glass-content h2{
+      font-size:42px;
+      font-weight:700;
+      line-height:1.2;
+    }
+
+    .glass-content p{
+      margin-top:15px;
+      color:#dffaff;
+    }
+
+    /* SECTION */
+
+    section{
+      padding:120px 8%;
+    }
+
+    .section-title{
+      font-size:65px;
+      font-family:'Cormorant Garamond',serif;
+      margin-bottom:60px;
+      text-align:center;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      padding:35px;
+      border-radius:30px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,0.08);
+      transition:.4s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:'';
+      position:absolute;
+      width:140px;
+      height:140px;
+      background:#74dfff33;
+      border-radius:50%;
+      top:-50px;
+      right:-50px;
+      filter:blur(10px);
+    }
+
+    .card:hover{
+      transform:translateY(-12px);
+      box-shadow:0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .card h3{
+      font-size:26px;
+      margin-bottom:15px;
+    }
+
+    .card p{
+      color:#d8f5ff;
+      line-height:1.7;
+    }
+
+    /* NOTICE */
+
+    .notice-board{
+      margin-top:50px;
+      padding:50px;
+      border-radius:40px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .notice-board h2{
+      font-size:50px;
+      margin-bottom:25px;
+    }
+
+    .notice{
+      padding:25px;
+      border-radius:25px;
+      margin-top:20px;
+      background:rgba(255,255,255,0.07);
+      font-size:20px;
+      color:#ebfbff;
+      border-left:4px solid #74e8ff;
+	  font-family: 'Hind Siliguri',
+	  sans-serif;
+    }
+
+    /* CONTACT */
+
+    .contact{
+      text-align:center;
+    }
+
+    .contact-links{
+      margin-top:40px;
+      display:flex;
+      justify-content:center;
+      gap:25px;
+      flex-wrap:wrap;
+    }
+
+    .contact-links a{
+      text-decoration:none;
+      color:white;
+      padding:18px 40px;
+      border-radius:50px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,0.08);
+      transition:.4s;
+      font-weight:600;
+    }
+
+    .contact-links a:hover{
+      transform:translateY(-5px);
+      background:linear-gradient(135deg,#6fe7ff,#2a7eff);
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:40px;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.08);
+      background:rgba(255,255,255,0.03);
+      backdrop-filter:blur(20px);
+      margin-top:80px;
+    }
+
+    footer h3{
+      font-size:28px;
+    }
+
+    footer p{
+      margin-top:10px;
+      color:#c9ecf7;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:992px){
+
+      .hero-content{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .left h1{
+        font-size:80px;
+      }
+
+      .left p{
+        margin:auto;
+        margin-top:25px;
+      }
+
+      .hero-btns{
+        justify-content:center;
+      }
+
+      .glass-card{
+        width:100%;
+        max-width:420px;
+      }
+    }
+
+    @media(max-width:768px){
+
+      .menu{
+        position:fixed;
+        top:80px;
+        right:-100%;
+        width:260px;
+        height:100vh;
+        background:#081722;
+        flex-direction:column;
+        padding:40px;
+        transition:.5s;
+      }
+
+      .menu.active{
+        right:0;
+      }
+
+      .menu-btn{
+        display:flex;
+      }
+
+      .left h1{
+        font-size:60px;
+      }
+
+      .section-title{
+        font-size:45px;
+      }
+
+      .notice-board h2{
+        font-size:38px;
+      }
+    }
+	
+#typing-text::after{
+  content:"|";
+  animation:blink .7s infinite;
+}
+
+@keyframes blink{
+  50%{
+    opacity:0;
+  }
+}
+footer a{
+  color:#7fe7ff;
+  text-decoration:none;
+  font-weight:600;
+  transition:.3s;
+}
+
+footer a:hover{
+  color:white;
+  text-shadow:0 0 10px #7fe7ff;
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+
+  <div class="bg">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">
+      JKKNIU
+    </div>
+
+    <div class="menu" id="menu">
+      <a href="#">Home</a>
+      <a href="#">Notice</a>
+      <a href="#">Assignments</a>
+      <a href="#">Resources</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <div class="menu-btn" id="menuBtn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="left">
+
+        <h3>Department Of Finance</h3>
+
+        <h1>
+          JKKNIU <br>
+          7th Batch
+        </h1>
+
+        <p id="typing-text">
+         
+        </p>
+
+        <div class="hero-btns">
+
+          <a href="#" class="btn">
+            Academic Calendar
+          </a>
+
+          <a href="#" class="btn">
+            Class Routine
+          </a>
+		 
+		 <a href="#" class="btn">
+            CGPA Calculator
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- GLASS CARD -->
+
+      <div class="glass-card">
+
+        <div class="glass-content">
+          <h2>Modern <br> Student Hub</h2>
+
+          <p>
+          "Value, vision, vigilance."
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+
+  <section>
+
+    <h1 class="section-title">
+      Why Our Platform
+    </h1>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Assignments</h3>
+        <p>
+          Upload and access all assignment files easily with smooth navigation.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Presentation</h3>
+        <p>
+          Keep track of presentation schedules and classroom activities.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Memories</h3>
+        <p>
+          Store event photos and batch memories beautifully forever.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Resources</h3>
+        <p>
+          Notes, slides, PDFs and important academic materials together.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- NOTICE -->
+
+    <div class="notice-board">
+
+      <h2>📢 Notice Board</h2>
+
+      <div class="notice">
+       📌 আগামী ৫ তারিখ থেকে ক্লাস শুরু হবে।
+      </div>
+
+      <div class="notice">
+       📌 Presentation Schedule আগামী সপ্তাহে প্রকাশ করা হবে।
+      </div>
+
+      <div class="notice">
+      📌  Assignment PDF আগামী শুক্রবারের মধ্যে জমা দিতে হবে।
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="contact">
+
+    <h1 class="section-title">
+      Connect With Us
+    </h1>
+
+    <div class="contact-links">
+
+      <a href="https://m.me/" target="_blank">
+        Messenger Group
+      </a>
+
+      <a href="https://discord.com/" target="_blank">
+        Discord Server
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h3>Developed & Maintained</h3>
+
+    <p>By 
+	<a href= "https://www.facebook.com/share/1H5RJxkRZ5/">
+	Arik Khan</p>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+<script>
+
+  const menuBtn = document.getElementById("menuBtn");
+  const menu = document.getElementById("menu");
+
+  menuBtn.addEventListener("click",()=>{
+    menu.classList.toggle("active");
+  });
+
+  // LOOP TYPING ANIMATION
+
+  const text =
+  "A premium digital platform for students of the Department of Finance. Access notices, assignments, presentations, memories and important resources in one beautiful experience.";
+
+  let index = 0;
+  let isDeleting = false;
+
+  function typeEffect(){
+
+    const typingText = document.getElementById("typing-text");
+
+    if(!isDeleting){
+
+      typingText.innerHTML = text.substring(0,index);
+      index++;
+
+      if(index > text.length){
+        isDeleting = true;
+        setTimeout(typeEffect,1500);
+        return;
+      }
+
+    }else{
+
+      typingText.innerHTML = text.substring(0,index);
+      index--;
+
+      if(index < 0){
+        isDeleting = false;
+        index = 0;
+      }
+
+    }
+
+    setTimeout(typeEffect,isDeleting ? 30 : 50);
+
+  }
+
+  typeEffect();
+
+</script>
+</body>
+</html>
